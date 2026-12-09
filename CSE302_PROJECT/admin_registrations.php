@@ -1,0 +1,7 @@
+<?php
+require_once 'config.php'; require_role('admin');
+$rows=$conn->query("SELECT u.full_name,st.student_no,c.course_code,c.course_title,sec.section_no,i.instructor_name,sem.semester_name,r.registered_at FROM registrations r JOIN students st ON r.student_id=st.student_id JOIN users u ON st.user_id=u.user_id JOIN sections sec ON r.section_id=sec.section_id JOIN courses c ON sec.course_id=c.course_id JOIN instructors i ON sec.instructor_id=i.instructor_id JOIN semesters sem ON sec.semester_id=sem.semester_id ORDER BY r.registered_at DESC");
+page_header('Registrations');?>
+<div class="page-heading"><div><p class="eyebrow">ADMIN · REPORTS</p><h1>Student registrations</h1></div><a class="text-link" href="admin_dashboard.php">← Dashboard</a></div>
+<div class="table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>Section</th><th>Instructor</th><th>Semester</th><th>Registered</th></tr></thead><tbody><?php if($rows->num_rows):while($r=$rows->fetch_assoc()):?><tr><td><b><?=h($r['full_name'])?></b><small><?=h($r['student_no'])?></small></td><td><b><?=h($r['course_code'])?></b><small><?=h($r['course_title'])?></small></td><td><?=h($r['section_no'])?></td><td><?=h($r['instructor_name'])?></td><td><?=h($r['semester_name'])?></td><td><?=h($r['registered_at'])?></td></tr><?php endwhile;else:?><tr><td colspan="6" class="empty">No registrations yet.</td></tr><?php endif;?></tbody></table></div>
+<?php page_footer();?>
